@@ -30,7 +30,8 @@ then open one PR from the fork:
 1. `assets/gpx/<slug>.gpx`: export from Strava (route page → **Export GPX**, or
    activity on strava.com → **⋯** → **Export GPX**). Prefer a planned route over
    a recorded activity; activity exports include timestamps and ignore privacy
-   zones.
+   zones. Then run `python3 scripts/clean_gpx.py assets/gpx/<slug>.gpx --in-place`
+   to shrink it (and, for an activity, smooth it and strip the timestamps).
 2. `_routes/<slug>.md`: copy [`_routes/_template.md`](_routes/_template.md) and
    fill it in.
 3. `_data/route_comments/<slug>.yml`: copy

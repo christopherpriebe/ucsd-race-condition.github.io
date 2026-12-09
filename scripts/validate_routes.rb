@@ -190,7 +190,8 @@ def check_gpx(path, report)
   file = rel(path)
   if File.size(path) > GPX_WARN_BYTES
     report.warn(file, "GPX is #{(File.size(path) / 1_000_000.0).round(1)} MB; " \
-                      "exporting a planned route instead of an activity keeps it small")
+                      "export a planned route instead of an activity, or shrink it with " \
+                      "python3 scripts/clean_gpx.py #{file} --in-place")
   end
   doc = begin
     REXML::Document.new(File.read(path))

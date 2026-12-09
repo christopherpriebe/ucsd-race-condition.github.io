@@ -74,7 +74,14 @@ your timestamps, heart rate, or the street where you live.
 - **On The Go Map, Garmin Connect, Coros, etc.:** look for *Export* → *GPX*.
 
 Keep the file small (under about 1 MB). Long activity files can be shrunk by
-exporting a route instead.
+exporting a route instead. If you use git and Python, `scripts/clean_gpx.py`
+also shrinks a GPX: it drops points that sit on a straight line (about half of
+them), and for a recorded activity it also smooths GPS jitter, removes jumps and
+strips the timestamps:
+
+```sh
+python3 scripts/clean_gpx.py assets/gpx/<slug>.gpx --in-place
+```
 
 **Rename the file on your computer** to `<slug>.gpx` (see the next step) before
 you upload it. GitHub's upload page can't rename files, and exports come with
